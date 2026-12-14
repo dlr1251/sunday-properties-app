@@ -22,6 +22,7 @@ import {
   Moon,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
+import { DevQuickLogin } from '../dev/DevQuickLogin';
 import { useSignOutWithRedirect } from '../../utils/auth';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { Button } from '@/components/ui/button';
@@ -369,6 +370,7 @@ export const ModernNavbar = ({ className = '' }: ModernNavbarProps) => {
                 </>
               ) : (
                 <div className="hidden md:flex items-center gap-2">
+                  {import.meta.env.DEV && <DevQuickLogin />}
                   <Button asChild variant="ghost" size="sm">
                     <Link to="/login">{t('auth.login')}</Link>
                   </Button>
