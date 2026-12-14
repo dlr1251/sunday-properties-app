@@ -76,10 +76,9 @@ Setup completo (Supabase remoto + Vercel):
 
 ## Usuarios de prueba
 
-Contraseña universal: `password123` · dominios `@sunday.com` / `@mailinator.com`
+Solo para Supabase **local** (`npm run db:reset-seed`). Las cuentas seed `@sunday.com` de producción están bloqueadas (ver `supabase/ops/20261214_lock_seed_accounts.sql`). No publiques contraseñas en el repo.
 
-| Rol | Email de ejemplo |
-|-----|------------------|
+-----|------------------|
 | Admin | admin@sunday.com |
 | Vendedor | juan.perez.test@mailinator.com |
 | Comprador | maria.garcia.test@mailinator.com |
