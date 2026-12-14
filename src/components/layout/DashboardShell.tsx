@@ -25,6 +25,7 @@ export const DashboardShell: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const headerDevItems = [
     { id: 'docs', label: t('nav.docs'), href: '/docs', icon: FileText },
+    ...(import.meta.env.DEV ? [{ id: 'testing-users', label: t('nav.testingUsers'), href: '/testing-users', icon: Users }] : []),
     { id: 'implementation-review', label: t('nav.implementationReview'), href: '/implementation-review', icon: BarChart3 },
     { id: 'database-schema', label: t('nav.databaseSchema'), href: '/database-schema', icon: Database },
     ...(showDevManagement ? [{ id: 'dev-management', label: t('nav.dev'), href: '/dev-management', icon: Code }] : []),

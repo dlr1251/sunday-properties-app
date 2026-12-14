@@ -98,6 +98,7 @@ export const ModernNavbar = ({ className = '' }: ModernNavbarProps) => {
 
   const devItems = [
     { id: 'docs', label: t('nav.docs'), href: '/docs', icon: FileText },
+    ...(import.meta.env.DEV ? [{ id: 'testing-users', label: t('nav.testingUsers'), href: '/testing-users', icon: Users }] : []),
     { id: 'implementation-review', label: t('nav.implementationReview'), href: '/implementation-review', icon: BarChart3 },
   ];
 

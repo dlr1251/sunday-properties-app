@@ -18,6 +18,7 @@ import { BlogPage } from './components/pages/BlogPage';
 import { ContactPage } from './components/pages/ContactPage';
 import { DocumentationPage } from './components/pages/DocumentationPage';
 import { DocumentationViewer } from './components/documentation/DocumentationViewer';
+import { TestingUsersPage } from './components/pages/TestingUsersPage';
 import { ImplementationReviewPage } from './components/pages/ImplementationReviewPage';
 import { DatabaseSchemaPage } from './components/pages/DatabaseSchemaPage';
 import { PropertyUploadWizardModal } from './components/properties/PropertyUploadWizardModal';
@@ -305,6 +306,9 @@ const AppRouter = () => {
           <Route path="/contact" element={<Layout children={<ContactPage />} />} />
           <Route path="/docs" element={<Layout children={<DocumentationViewer />} />} />
           <Route path="/docs/:docId" element={<Layout children={<DocumentationViewer />} />} />
+          {import.meta.env.DEV && (
+            <Route path="/testing-users" element={<Layout children={<TestingUsersPage />} />} />
+          )}
           <Route path="/implementation-review" element={<Layout children={<ImplementationReviewPage />} />} />
           <Route path="/database-schema" element={<Layout children={<DatabaseSchemaPage />} />} />
 
