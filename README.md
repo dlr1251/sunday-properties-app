@@ -78,15 +78,6 @@ Setup completo (Supabase remoto + Vercel):
 
 Solo para Supabase **local** (`npm run db:reset-seed`). Las cuentas seed `@sunday.com` de producción están bloqueadas (ver `supabase/ops/20261214_lock_seed_accounts.sql`). No publiques contraseñas en el repo.
 
------|------------------|
-| Admin | admin@sunday.com |
-| Vendedor | juan.perez.test@mailinator.com |
-| Comprador | maria.garcia.test@mailinator.com |
-| Abogado | laura.fernandez@sunday.com |
-| Agente | andrea.villa@sunday.com |
-
-Detalle completo en [`docs/_legacy/testing/users.md`](docs/_legacy/testing/users.md).
-
 ---
 
 ## App de ChatGPT (Daniel)
