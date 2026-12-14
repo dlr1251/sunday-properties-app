@@ -29,6 +29,11 @@
 --
 -- Rollback: see sp-release-2026-10-11/restore.sql (drops triggers/functions,
 -- restores the previous EXECUTE grants on create_admin_user).
+--
+-- Filename version is 20261012000933 to match the version already recorded in
+-- production schema_migrations. Do not re-apply. CREATE OR REPLACE / DROP
+-- TRIGGER IF EXISTS make a second run idempotent, but local/CI must not treat
+-- this as a new pending migration.
 -- =============================================================================
 
 CREATE SCHEMA IF NOT EXISTS private;
