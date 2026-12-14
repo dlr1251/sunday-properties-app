@@ -38,7 +38,7 @@ export const VisitBookingModal: React.FC<VisitBookingModalProps> = ({
   propertyId,
   propertyTitle,
   propertyAddress,
-  visitPrice = 49000
+  visitPrice = 0
 }) => {
   const { t } = useTranslation();
   const dateLocale = useDateFnsLocale();

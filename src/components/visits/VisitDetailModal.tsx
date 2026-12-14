@@ -39,7 +39,7 @@ interface VisitDetailModalProps {
 }
 
 const MAX_FREE_RESCHEDULES = 3;
-const RESCHEDULE_PAYMENT_AMOUNT = 49000; // COP
+const RESCHEDULE_PAYMENT_AMOUNT = 0;
 
 export const VisitDetailModal: React.FC<VisitDetailModalProps> = ({
   visit,
