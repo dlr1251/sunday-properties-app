@@ -306,7 +306,9 @@ const AppRouter = () => {
           <Route path="/contact" element={<Layout children={<ContactPage />} />} />
           <Route path="/docs" element={<Layout children={<DocumentationViewer />} />} />
           <Route path="/docs/:docId" element={<Layout children={<DocumentationViewer />} />} />
-          <Route path="/testing-users" element={<Layout children={<TestingUsersPage />} />} />
+          {import.meta.env.DEV && (
+            <Route path="/testing-users" element={<Layout children={<TestingUsersPage />} />} />
+          )}
           <Route path="/implementation-review" element={<Layout children={<ImplementationReviewPage />} />} />
           <Route path="/database-schema" element={<Layout children={<DatabaseSchemaPage />} />} />
 

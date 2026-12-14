@@ -1,121 +1,57 @@
-import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
+import { useMemo } from 'react';
 import { ExtendedUserProfile } from './types';
 
+/**
+ * Dev-only list of the seed accounts in the production database.
+ * The page cannot read `profiles` as anon (lock_down_profile_pii), so the
+ * accounts are listed here. Only emails and roles: the password lives in
+ * VITE_SEED_PASSWORD in .env.local and never in the repo.
+ */
+const SEED_ACCOUNTS: Array<{ email: string; role: ExtendedUserProfile['role']; name: string }> = [
+  { email: 'superadmin@sunday.com', role: 'super_admin', name: 'Super Admin' },
+  { email: 'admin@sunday.com', role: 'admin', name: 'Admin 1' },
+  { email: 'admin2@sunday.com', role: 'admin', name: 'Admin 2' },
+  { email: 'lawyer1@sunday.com', role: 'lawyer', name: 'Lawyer 1' },
+  { email: 'lawyer2@sunday.com', role: 'lawyer', name: 'Lawyer 2' },
+  { email: 'lawyer3@sunday.com', role: 'lawyer', name: 'Lawyer 3' },
+  { email: 'agent1@sunday.com', role: 'agent', name: 'Agent 1' },
+  { email: 'agent2@sunday.com', role: 'agent', name: 'Agent 2' },
+  { email: 'agent3@sunday.com', role: 'agent', name: 'Agent 3' },
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
+    email: `user${n}@sunday.com`,
+    role: 'user' as ExtendedUserProfile['role'],
+    name: `User ${n}`,
+  })),
+];
+
 export const useTestingUsers = () => {
-  const [users, setUsers] = useState<ExtendedUserProfile[]>([]);
-  const [loadingUsers, setLoadingUsers] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const users = useMemo<ExtendedUserProfile[]>(
+    () =>
+      SEED_ACCOUNTS.map(
+        (a) =>
+          ({
+            id: a.email,
+            email: a.email,
+            name: a.name,
+            full_name: a.name,
+            phone: null,
+            role: a.role,
+            verification_status: null,
+            email_confirmed_at: null,
+            created_at: '',
+            updated_at: '',
+            propertiesCount: 0,
+            properties: [],
+            negotiationsCount: 0,
+            activeNegotiations: [],
+          }) as unknown as ExtendedUserProfile,
+      ),
+    [],
+  );
 
-  useEffect(() => {
-    const fetchUsers = async () => {
-      setLoadingUsers(true);
-      setError(null);
-      try {
-        // Fetch users with additional profile data including verification_status
-        const { data: usersData, error: fetchError } = await supabase
-          .from('profiles')
-          .select('id, email, full_name, role, status, bio, location, avatar_url, phone, website, last_login_at, created_at, verification_status')
-          .order('created_at', { ascending: false });
+  const error = import.meta.env.VITE_SEED_PASSWORD
+    ? null
+    : 'Falta VITE_SEED_PASSWORD en .env.local (clave de las cuentas seed).';
 
-        if (fetchError) {
-          // Handle RLS policy issues gracefully
-          if (fetchError.message?.includes('infinite recursion detected') ||
-              fetchError.message?.includes('Could not find the table')) {
-            setError('⚠️ Profiles table access blocked by RLS policies. Please contact administrator to fix database permissions.');
-            setLoadingUsers(false);
-            return;
-          }
-          setError('Failed to load users: ' + fetchError.message);
-          return;
-        }
-
-        // Get properties and offers counts efficiently
-        const userIds = (usersData || []).map(user => user.id);
-
-        // Get properties with titles per user
-        const { data: propertiesData } = await supabase
-          .from('properties_private' as 'properties')
-          .select('owner_id, title, id')
-          .in('owner_id', userIds);
-
-        const propertiesCountMap = (propertiesData || []).reduce((acc, prop) => {
-          if (!acc[prop.owner_id]) {
-            acc[prop.owner_id] = { count: 0, properties: [] };
-          }
-          acc[prop.owner_id].count += 1;
-          acc[prop.owner_id].properties.push({ id: prop.id, title: prop.title || 'Untitled Property' });
-          return acc;
-        }, {} as Record<string, { count: number; properties: Array<{ id: string; title: string }> }>);
-
-        // Get active negotiations with details per user
-        const { data: negotiationsData } = await supabase
-          .from('negotiations')
-          .select(`
-            id,
-            buyer_id,
-            seller_id,
-            status,
-            property_id,
-            property:properties(id, title, price)
-          `)
-          .in('status', ['active', 'pending_lawyer', 'pending_documents']);
-
-        // Get offers for these negotiations (offers are linked by property_id)
-        const propertyIds = (negotiationsData || []).map(n => n.property_id).filter(Boolean);
-        const { data: offersData } = propertyIds.length > 0 ? await supabase
-          .from('offers')
-          .select('id, property_id, offer_price, status, created_at')
-          .in('property_id', propertyIds)
-          .order('created_at', { ascending: false }) : { data: [], error: null };
-
-        const negotiationsMap = (negotiationsData || []).reduce((acc, negotiation) => {
-          const userIds = [negotiation.buyer_id, negotiation.seller_id].filter(Boolean);
-          const offers = (offersData || []).filter(o => o.property_id === negotiation.property_id);
-          
-          userIds.forEach(userId => {
-            if (!acc[userId]) {
-              acc[userId] = { count: 0, negotiations: [] };
-            }
-            acc[userId].count += 1;
-            acc[userId].negotiations.push({
-              id: negotiation.id,
-              property: negotiation.property,
-              status: negotiation.status,
-              latestOffer: offers[0] || null
-            });
-          });
-          return acc;
-        }, {} as Record<string, { 
-          count: number; 
-          negotiations: Array<{
-            id: string;
-            property: any;
-            status: string;
-            latestOffer: any;
-          }>
-        }>);
-
-        // Combine user data with stats
-        const usersWithStats = (usersData || []).map(user => ({
-          ...user,
-          propertiesCount: propertiesCountMap[user.id]?.count || 0,
-          properties: propertiesCountMap[user.id]?.properties || [],
-          negotiationsCount: negotiationsMap[user.id]?.count || 0,
-          activeNegotiations: negotiationsMap[user.id]?.negotiations || []
-        }));
-
-        setUsers(usersWithStats);
-      } catch (err) {
-        setError('Unexpected error loading users');
-      } finally {
-        setLoadingUsers(false);
-      }
-    };
-
-    fetchUsers();
-  }, []);
-
-  return { users, loadingUsers, error };
+  return { users, loadingUsers: false, error };
 };
-

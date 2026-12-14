@@ -142,7 +142,7 @@ export const ProfilePage: React.FC = () => {
             </Button>
             <Button
               variant="outline"
-              onClick={() => navigate('/testing-users')}
+              onClick={() => navigate('/login')}
               className="w-full"
             >
               {t('profile.backToUserSelection')}
@@ -375,7 +375,7 @@ export const ProfilePage: React.FC = () => {
                     {t('profile.editProfile')}
                   </Button>
                   <Button 
-                    onClick={() => signOutAndRedirect(signOut, '/testing-users')} 
+                    onClick={() => signOutAndRedirect(signOut, '/')} 
                     variant="outline" 
                     size="sm"
                     className="text-red-600 hover:text-red-700 hover:bg-red-50"

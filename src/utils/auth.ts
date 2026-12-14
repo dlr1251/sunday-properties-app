@@ -5,7 +5,7 @@ export const useSignOutWithRedirect = () => {
   const navigate = useNavigate();
   const isSigningOut = useRef(false);
 
-  const signOutAndRedirect = async (signOut: () => Promise<void>, redirectTo: string = '/testing-users') => {
+  const signOutAndRedirect = async (signOut: () => Promise<void>, redirectTo: string = '/') => {
     // Prevent multiple simultaneous signout calls
     if (isSigningOut.current) {
       return;

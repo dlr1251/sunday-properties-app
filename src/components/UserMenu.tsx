@@ -24,7 +24,7 @@ export const UserMenu: React.FC = () => {
   const handleSignOut = async () => {
     console.log('🚪 UserMenu: Logout button clicked');
     try {
-      await signOutAndRedirect(signOut, '/testing-users');
+      await signOutAndRedirect(signOut, '/');
     } catch (error) {
       console.error('🚪 UserMenu: Logout failed:', error);
     }

@@ -37,7 +37,7 @@ export const TestingUsersPage: React.FC = () => {
       // Small delay to ensure sign out completes
       await new Promise(resolve => setTimeout(resolve, 100));
 
-      await signIn(user.email, 'Test123456!');
+      await signIn(user.email, import.meta.env.VITE_SEED_PASSWORD ?? '');
     } catch (error: any) {
       console.error('Login error:', error);
       toast.error(`Login failed: ${error?.message || 'Please try again.'}`);
@@ -94,7 +94,7 @@ export const TestingUsersPage: React.FC = () => {
         <div className="mt-6">
           <TestingUsersTable
             users={users}
-            currentUserId={profile?.id}
+            currentUserId={profile?.email}
             isLoggingIn={isLoggingIn}
             selectedUserId={selectedUser?.id}
             onLogin={handleLogin}

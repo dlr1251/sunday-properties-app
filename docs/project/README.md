@@ -166,7 +166,7 @@ Los enlaces anteriores apuntaban a otro workspace. La gestión de desarrollo viv
 
 ## Usuarios de Prueba
 
-**Contraseña universal:** `password123`
+Contraseñas: solo en Supabase local. Las cuentas seed de producción están bloqueadas.
 
 | Rol | Email | Descripción |
 |-----|-------|-------------|
