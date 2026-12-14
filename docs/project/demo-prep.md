@@ -96,10 +96,10 @@ npx tsc --noEmit
 
 | Rol | Email | Password | Qué mostrar |
 |-----|-------|----------|-------------|
-| **Comprador** | maria.garcia.test@mailinator.com | password123 | Búsqueda, favoritos, ofertas |
-| **Vendedor** | juan.perez.test@mailinator.com | password123 | Propiedades, recibir ofertas |
-| **Abogado** | laura.fernandez@sunday.com | password123 | Casos, documentos legales |
-| **Admin** | admin@sunday.com | password123 | Dashboard admin, aprobaciones |
+| **Comprador** | maria.garcia.test@mailinator.com | (local) | Búsqueda, favoritos, ofertas |
+| **Vendedor** | juan.perez.test@mailinator.com | (local) | Propiedades, recibir ofertas |
+| **Abogado** | laura.fernandez@sunday.com | (local) | Casos, documentos legales |
+| **Admin** | admin@sunday.com | (local) | Dashboard admin, aprobaciones |
 
 ---
 

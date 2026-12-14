@@ -13,14 +13,8 @@ export const useRedirect = () => {
     navigate('/dashboard', { replace: true });
   };
 
-  const redirectToTestingUsers = () => {
-    console.log('🔄 Redirecting to testing users...');
-    navigate('/testing-users', { replace: true });
-  };
-
   return {
     redirectToProfile,
-    redirectToDashboard,
-    redirectToTestingUsers
+    redirectToDashboard
   };
 };

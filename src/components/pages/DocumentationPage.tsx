@@ -254,7 +254,7 @@ vercel --prod
       subsections: [
         {
           title: "Información General",
-          content: "- **Contraseña universal**: `password123`\n- **Dominio**: `@sunday.com` o `@mailinator.com`\n- **Roles**: user, agent, lawyer, admin"
+          content: "- **Dominio**: `@sunday.com` o `@mailinator.com`\n- **Roles**: user, agent, lawyer, admin"
         },
         {
           title: "Vendedores",
