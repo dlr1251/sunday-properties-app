@@ -37,10 +37,10 @@ SET banned_until       = 'infinity',
 WHERE email ILIKE '%@sunday.com';
 
 DELETE FROM auth.refresh_tokens
-WHERE user_id IN (SELECT id::text FROM auth.users WHERE email ILIKE '%@sunday.com');
+WHERE user_id::text IN (SELECT id::text FROM auth.users WHERE email ILIKE '%@sunday.com');
 
 DELETE FROM auth.sessions
-WHERE user_id IN (SELECT id FROM auth.users WHERE email ILIKE '%@sunday.com');
+WHERE user_id::text IN (SELECT id::text FROM auth.users WHERE email ILIKE '%@sunday.com');
 
 COMMIT;
 
