@@ -70,8 +70,11 @@ export const PricingStep: React.FC<PricingStepProps> = ({
             id="visit_price"
             type="number"
             value={data.visit_price}
-            onChange={(e) => onUpdate({ visit_price: parseInt(e.target.value) || 49000 })}
-            placeholder="Ej: 49000"
+            onChange={(e) => {
+              const n = parseInt(e.target.value, 10);
+              onUpdate({ visit_price: Number.isFinite(n) ? n : 0 });
+            }}
+            placeholder="Ej: 0"
             className={`mt-1 ${inputClasses}`}
           />
         </div>

@@ -190,7 +190,7 @@ Publicado en FincaRaiz: https://www.fincaraiz.com.co/apartamento-en-venta-en-lau
       'Ventanas doble vidrio',
       'Cerradura digital'
     ],
-    visit_price: 49000,
+    visit_price: 0,
     accepts_crypto: false,
     financing: true,
     ownerKey: 'brisas',
@@ -227,7 +227,7 @@ Visitas con cita previa. Gestión de arriendo con Sunday Properties.`,
     images: IMG.escorial,
     legal_documents: [],
     features: ['Biblioteca', 'Balcón', '4 habitaciones', '3 baños', '140 m²'],
-    visit_price: 49000,
+    visit_price: 0,
     ownerKey: 'escorial',
     tags: ['arriendo', 'conquistadores', 'el-escorial']
   },
@@ -263,7 +263,7 @@ Contrato de arrendamiento claro con respaldo legal. Ideal para parejas o profesi
     images: IMG.campoNuevo,
     legal_documents: [],
     features: ['Gimnasio', 'Zonas verdes', 'BBQ', 'Parqueadero', 'Portería'],
-    visit_price: 49000,
+    visit_price: 0,
     ownerKey: 'campoNuevo',
     tags: ['arriendo', 'campo-nuevo']
   },
@@ -297,7 +297,7 @@ Jardín privado, zona de parrilla y fácil acceso a parques, restaurantes y tran
     images: IMG.lauret,
     legal_documents: [],
     features: ['Jardín', 'Zona BBQ', 'Parqueadero', 'Seguridad'],
-    visit_price: 49000,
+    visit_price: 0,
     ownerKey: 'lauret',
     tags: ['arriendo', 'laureles']
   }
@@ -421,7 +421,7 @@ function buildPayload(prop, ownerId, agentId) {
     tags: prop.tags || [],
     owner_id: ownerId,
     agent_id: agentId,
-    visit_price: prop.visit_price || 49000,
+    visit_price: prop.visit_price ?? 0,
     listing_type: prop.listing_type,
     price: prop.listing_type === 'sale' ? prop.price : null,
     minimum_offer_price: prop.minimum_offer_price ?? null,

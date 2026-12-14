@@ -251,7 +251,7 @@ export const useVisitScheduling = () => {
           scheduled_time: visitData.scheduled_time,
           notes: visitData.notes,
           status: 'pending',
-          visit_price: 49000 // Default visit price
+          visit_price: 0
         })
         .select()
         .single();
