@@ -551,7 +551,7 @@ export const PropertyDetailView: React.FC<PropertyDetailProps> = ({ propertyId, 
               <Separator className="my-3" />
 
               <div className="text-center text-xs text-muted-foreground">
-                {typeof displayProperty.visit_price === 'number' && (
+                {typeof displayProperty.visit_price === 'number' && displayProperty.visit_price > 0 && (
                   <p>{t('properties.detail.visitFee', { amount: formatCurrency(displayProperty.visit_price) })}</p>
                 )}
                 <p>{t('properties.detail.includesNda')}</p>

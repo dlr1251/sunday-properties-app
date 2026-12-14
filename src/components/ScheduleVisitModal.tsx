@@ -199,7 +199,7 @@ export function ScheduleVisitModal({
           notes: notes || null,
           status: 'pending',
           paid: false,
-          visit_price: 49000,
+          visit_price: VISIT_PAYMENT_AMOUNT,
         })
         .select(`
           *,
@@ -230,6 +230,20 @@ export function ScheduleVisitModal({
         scheduledDate: data.scheduled_date,
         scheduledTime: data.scheduled_time,
       };
+
+      // Free visits: no payment step. The visit stays 'pending' until the
+      // owner or Sunday staff confirms it from the dashboard.
+      if (VISIT_PAYMENT_AMOUNT <= 0) {
+        if (onVisitScheduled) {
+          await onVisitScheduled(visitData);
+        }
+        onOpenChange(false);
+        setSelectedDate(new Date());
+        setSelectedTime("");
+        setNotes("");
+        setShowSuccessModal(true);
+        return;
+      }
 
       console.log('💳 Setting up payment modal with visit data:', visitData);
       setPendingVisitData(visitData);
