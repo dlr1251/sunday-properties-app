@@ -173,12 +173,10 @@ Publicado en FincaRaiz: https://www.fincaraiz.com.co/apartamento-en-venta-en-lau
     property_type: 'apartment',
     strata: 4,
     listing_type: 'sale',
-    price: 390000000,
-    // TODO(daniel): confirm minimum_offer_price. Current seed value: 370000000.
-    // List price is 390000000 (confirmed). Notion has no approved offer floor
-    // (a 365000000 incoming offer is a case note, not a listing floor).
-    // Do not invent a replacement.
-    minimum_offer_price: 370000000,
+    // 2026-12-14: Daniel lowered the list price to 360000000 and removed
+    // the minimum offer floor (it was 370000000, above the new price).
+    price: 360000000,
+    minimum_offer_price: null,
     status: 'published',
     verified: true,
     premium: true,
