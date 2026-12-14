@@ -30,7 +30,9 @@ export const getStripe = () => {
 };
 
 // Visit payment configuration
-export const VISIT_PAYMENT_AMOUNT = 49000; // $49,000 COP (approximately $13 USD)
+// Visits are free for now (Daniel, 2026-12-14). Set back to a positive COP
+// amount (e.g. 49000) to turn the Stripe payment step on again.
+export const VISIT_PAYMENT_AMOUNT = 0;
 export const VISIT_PAYMENT_CURRENCY = 'cop';
 
 // Create payment intent for visit

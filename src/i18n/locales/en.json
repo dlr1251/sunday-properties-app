@@ -717,8 +717,8 @@
         "property": "Property:",
         "emailConfirmation": "Email confirmation",
         "scheduling": "Scheduling...",
-        "successTitle": "Visit Scheduled Successfully!",
-        "successMessage": "Your visit to \"{{title}}\" has been confirmed. You will receive the details by email and can manage it from your dashboard.",
+        "successTitle": "Visit request sent!",
+        "successMessage": "We received your visit request for \"{{title}}\". We will confirm the date and time soon; you can follow it from your dashboard.",
         "goToVisits": "Go to My Visits"
       }
     },

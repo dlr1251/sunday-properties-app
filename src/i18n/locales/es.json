@@ -717,8 +717,8 @@
         "property": "Propiedad:",
         "emailConfirmation": "Confirmación por email",
         "scheduling": "Agendando...",
-        "successTitle": "¡Visita Agendada Exitosamente!",
-        "successMessage": "Tu visita a \"{{title}}\" ha sido confirmada. Recibirás los detalles por email y podrás gestionarla desde tu dashboard.",
+        "successTitle": "¡Solicitud de visita enviada!",
+        "successMessage": "Recibimos tu solicitud de visita a \"{{title}}\". Te confirmamos la fecha y la hora pronto; puedes seguirla desde tu dashboard.",
         "goToVisits": "Ir a Mis Visitas"
       }
     },
