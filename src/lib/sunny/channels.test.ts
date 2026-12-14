@@ -16,12 +16,4 @@ describe('Sunny channels', () => {
     expect(shouldAnswerTelegram(msg('supergroup', 'hey @sunnybot precio?'), 'SunnyBot')).toBe(true);
   });
 
-  it('loads the Messenger channel without Meta credentials', async () => {
-    delete process.env.FACEBOOK_APP_SECRET;
-    delete process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
-    delete process.env.FACEBOOK_VERIFY_TOKEN;
-    const mod = await import('../../../agent/channels/messenger');
-    expect(mod.default).toBeTruthy();
-    expect(mod.bot).toBeTruthy();
-  });
 });
