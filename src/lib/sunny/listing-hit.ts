@@ -87,6 +87,10 @@ export function listingHref(hit: Pick<SunnyListingHit, 'slug' | 'id'>): string {
   return `/properties/${(hit.slug || hit.id).toLowerCase()}`;
 }
 
+export function listingVisitHref(hit: Pick<SunnyListingHit, 'slug' | 'id'>): string {
+  return `${listingHref(hit)}/visita`;
+}
+
 export function listingShortTitle(hit: Pick<SunnyListingHit, 'title' | 'slug' | 'id'>): string {
   const title = hit.title?.trim();
   if (!title) return listingHref(hit);

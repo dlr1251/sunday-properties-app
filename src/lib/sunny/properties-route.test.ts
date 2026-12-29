@@ -19,5 +19,6 @@ describe('properties hosting routes', () => {
     expect(new RegExp(src).test('/properties')).toBe(false);
     expect(new RegExp(src).test('/properties/')).toBe(false);
     expect(new RegExp(src).test('/properties/brisas-del-estadio')).toBe(true);
+    expect(new RegExp(src).test('/properties/brisas-del-estadio/visita')).toBe(true);
   });
 });

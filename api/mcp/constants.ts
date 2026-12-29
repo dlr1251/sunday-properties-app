@@ -25,5 +25,5 @@ export const MCP_INSTRUCTIONS = [
   'Call ask_sunny to talk to Sunny (conversational help). Pass session_id from a previous ask_sunny to keep context.',
   'Only quote fields the tools return. Never invent prices, areas, or availability.',
   'Never mention address, owner, minimum offer, deposit, or internal notes.',
-  'Listing tools do not capture leads. Direct visits to the property page CTA (Agendar visita).',
+  'Listing tools do not capture leads. Direct visits to /properties/<slug>/visita (Registrar visita).',
 ].join(' ');

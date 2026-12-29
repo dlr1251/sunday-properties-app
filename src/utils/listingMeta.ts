@@ -108,6 +108,24 @@ export function canonicalListingUrl(slugOrId: string): string {
   return `${SITE_ORIGIN}${canonicalListingPath(slugOrId)}`;
 }
 
+export function isVisitRegistrationPath(urlOrPath: string): boolean {
+  let pathname = urlOrPath;
+  try {
+    pathname = new URL(urlOrPath, SITE_ORIGIN).pathname;
+  } catch {
+    // raw path
+  }
+  return /\/properties\/[^/]+\/visita\/?$/i.test(pathname);
+}
+
+export function canonicalVisitPath(slugOrId: string): string {
+  return `${canonicalListingPath(slugOrId)}/visita`;
+}
+
+export function canonicalVisitUrl(slugOrId: string): string {
+  return `${SITE_ORIGIN}${canonicalVisitPath(slugOrId)}`;
+}
+
 function toFiniteNumber(value: unknown): number | null {
   if (value == null || value === '') return null;
   const numeric = typeof value === 'number' ? value : Number(String(value).replace(/[^\d.-]/g, ''));
@@ -202,7 +220,10 @@ export function genericSiteMeta(path = '/'): ListingPageMeta {
   };
 }
 
-export function buildListingMeta(listing: ListingForOg | null | undefined): ListingPageMeta | null {
+export function buildListingMeta(
+  listing: ListingForOg | null | undefined,
+  options: { visitForm?: boolean } = {},
+): ListingPageMeta | null {
   if (!listing || listing.status !== 'published') return null;
 
   const location = publicLocationLabel(listing);
@@ -210,18 +231,27 @@ export function buildListingMeta(listing: ListingForOg | null | undefined): List
   const price = formatOgListingPrice(listing);
   const ogDescription = [deal, price, location].filter(Boolean).join(' · ');
   const titleBase = (listing.title || '').trim() || DEFAULT_OG_TITLE;
-  const pageTitle = location ? `${titleBase} · ${location} · Sunday Properties` : `${titleBase} · Sunday Properties`;
   const slugOrId = listing.slug || listing.id;
   const sanitized = sanitizePublicDescription(listing.description);
   const metaDescription = ogDescription || sanitized.slice(0, 160) || DEFAULT_DESCRIPTION;
+  const visitForm = Boolean(options.visitForm);
+  const pageTitle = visitForm
+    ? `Registrar visita · ${titleBase} · Sunday Properties`
+    : location
+      ? `${titleBase} · ${location} · Sunday Properties`
+      : `${titleBase} · Sunday Properties`;
 
   return {
     title: pageTitle,
-    description: metaDescription,
-    ogTitle: titleBase,
-    ogDescription: ogDescription || metaDescription,
+    description: visitForm
+      ? `Registra tu visita a ${titleBase}. ${metaDescription}`
+      : metaDescription,
+    ogTitle: visitForm ? `Registrar visita · ${titleBase}` : titleBase,
+    ogDescription: visitForm
+      ? `Registra tu visita a ${titleBase}. ${ogDescription || metaDescription}`
+      : ogDescription || metaDescription,
     ogImage: firstListingOgImage(listing.images) || DEFAULT_OG_IMAGE,
-    ogUrl: canonicalListingUrl(slugOrId),
+    ogUrl: visitForm ? canonicalVisitUrl(slugOrId) : canonicalListingUrl(slugOrId),
     ogType: 'website',
     twitterCard: 'summary_large_image',
   };
@@ -335,7 +365,8 @@ export async function fetchPublishedListingForOg(
 
 export async function renderListingIndexHtml(
   html: string,
-  slugOrId: string
+  slugOrId: string,
+  options: { visitForm?: boolean } = {},
 ): Promise<{ html: string; meta: ListingPageMeta; listing: ListingForOg | null }> {
   let listing: ListingForOg | null = null;
   try {
@@ -344,7 +375,8 @@ export async function renderListingIndexHtml(
     logPublicSupabaseError('listing-og', error, { url: getSupabasePublicConfig().url });
     listing = null;
   }
-  const meta = buildListingMeta(listing) || genericSiteMeta();
+  const fallbackPath = options.visitForm ? canonicalVisitPath(slugOrId || 'propiedad') : '/';
+  const meta = buildListingMeta(listing, options) || genericSiteMeta(options.visitForm ? fallbackPath : '/');
   assertSafeListingMeta(meta, listing);
   return { html: applyListingMetaToHtml(html, meta), meta, listing };
 }

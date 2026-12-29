@@ -4,7 +4,9 @@ import {
   LISTING_HTML_CACHE_CONTROL,
   applyListingMetaToHtml,
   canonicalListingPath,
+  canonicalVisitPath,
   genericSiteMeta,
+  isVisitRegistrationPath,
   parseListingSlug,
   renderListingIndexHtml,
 } from '../src/utils/listingMeta';
@@ -92,11 +94,14 @@ function send(
 
 export default async function handler(req: NodeReq, res: NodeRes): Promise<void> {
   const slugOrId = slugFromRequest(req).trim();
+  const visitForm = isVisitRegistrationPath(req.url || '') ||
+    isVisitRegistrationPath(header(req, 'x-forwarded-uri') || header(req, 'x-invoke-path'));
 
   try {
     if (slugOrId && !isPropertyUuid(slugOrId) && slugOrId !== slugOrId.toLowerCase()) {
       const origin = requestOrigin(req) || 'https://www.sundayproperties.co';
-      const location = `${origin}${canonicalListingPath(slugOrId)}`;
+      const path = visitForm ? canonicalVisitPath(slugOrId) : canonicalListingPath(slugOrId);
+      const location = `${origin}${path}`;
       res.statusCode = 301;
       res.setHeader('Location', location);
       res.setHeader('Cache-Control', LISTING_HTML_CACHE_CONTROL);
@@ -112,8 +117,8 @@ export default async function handler(req: NodeReq, res: NodeRes): Promise<void>
       return;
     }
 
-    const { html } = await renderListingIndexHtml(template, slugOrId);
-    send(res, 200, html, { 'x-sunday-listing': slugOrId });
+    const { html } = await renderListingIndexHtml(template, slugOrId, { visitForm });
+    send(res, 200, html, { 'x-sunday-listing': visitForm ? `${slugOrId}/visita` : slugOrId });
   } catch {
     try {
       const template = await loadIndexHtml(req);
