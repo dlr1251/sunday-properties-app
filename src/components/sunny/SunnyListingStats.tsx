@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 import { listingStatsFromHit, type ListingStat } from '../../lib/sunny/generative-ui';
 import { formatCop, formatSunnyListingPrice } from '../../lib/sunny/format-money';
-import { formatListingArea, listingHref, type SunnyListingHit } from '../../lib/sunny/listing-hit';
+import { formatListingArea, listingHref, listingVisitHref, type SunnyListingHit } from '../../lib/sunny/listing-hit';
 
 function formatStat(
   stat: ListingStat,
@@ -84,7 +84,7 @@ export function SunnyListingStats({ listing }: SunnyListingStatsProps) {
           {t('sunnyChat.viewListing')}
         </Link>
         <Link
-          to={href}
+          to={listingVisitHref(listing)}
           className="rounded-lg bg-[#f0a80d] px-2.5 py-1.5 text-xs font-semibold text-[#1a2441] hover:bg-[#d9940b]"
         >
           {t('sunnyChat.scheduleVisit')}

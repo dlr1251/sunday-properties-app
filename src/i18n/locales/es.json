@@ -1499,6 +1499,74 @@
       "rejectedCount": "{{count}} ofertas rechazadas"
     }
   },
+  "visitRegistration": {
+    "cta": "Registrar visita",
+    "pageTitle": "Registrar visita",
+    "intro": "Muchas gracias por confiar en Sunday Properties. Queremos brindarte el mejor servicio posible y ayudarte a encontrar el inmueble ideal. Por favor, completa tus datos para registrar tu visita.",
+    "backToProperty": "Volver a la propiedad",
+    "backToListings": "Ver propiedades",
+    "notFoundTitle": "Propiedad no disponible",
+    "notFoundBody": "No encontramos esta propiedad publicada. Revisa el enlace o explora el listado.",
+    "successTitle": "¡Gracias! Recibimos tu registro de visita.",
+    "successBody": "Te contactaremos para confirmar.",
+    "submit": "Enviar registro de visita",
+    "submitting": "Enviando…",
+    "submitError": "No pudimos enviar el registro. Revisa tus datos e inténtalo de nuevo.",
+    "calendarAfterVerify": "Si ya tienes cuenta verificada, también puedes agendar en el calendario de Sunday.",
+    "galleryOpen": "Ver galería",
+    "noPhotos": "Sin fotos publicadas",
+    "viewTour": "Ver tour virtual",
+    "viewListing": "Ver la propiedad",
+    "sheet": {
+      "title": "Ficha técnica",
+      "type": "Tipo",
+      "listingType": "Negocio",
+      "adminFee": "Administración",
+      "floor": "Piso",
+      "floors": "Pisos",
+      "yearBuilt": "Año",
+      "strata": "Estrato"
+    },
+    "fields": {
+      "firstNames": "Nombres",
+      "lastNames": "Apellidos",
+      "documentType": "Tipo de documento",
+      "documentTypePlaceholder": "Selecciona",
+      "documentNumber": "Número de documento",
+      "phone": "Número de teléfono",
+      "email": "Correo electrónico",
+      "desiredAt": "Fecha y hora deseada para la visita",
+      "colombiaTime": "Hora de Colombia (America/Bogota, UTC−5)",
+      "date": "Fecha",
+      "time": "Hora",
+      "sources": "¿Dónde viste la propiedad?",
+      "idealArea": "Área ideal (m²)",
+      "idealLocation": "Ubicación ideal",
+      "idealBedrooms": "Número de habitaciones",
+      "idealBathrooms": "Número de baños",
+      "wantsParking": "¿Deseas parqueadero?",
+      "wantsStorage": "¿Deseas cuarto útil?",
+      "idealDescription": "Describe tu inmueble ideal",
+      "optionalPlaceholder": "Opcional"
+    },
+    "documentTypes": {
+      "cedula_ciudadania": "Cédula de ciudadanía",
+      "cedula_extranjeria": "Cédula de extranjería",
+      "pasaporte": "Pasaporte"
+    },
+    "sources": {
+      "google": "Google",
+      "finca_raiz": "Finca Raíz",
+      "chatgpt": "ChatGPT",
+      "instagram": "Instagram",
+      "otros": "Otros"
+    },
+    "tri": {
+      "yes": "Sí",
+      "no": "No",
+      "indifferent": "Indiferente"
+    }
+  },
   "visits": {
     "title": "Visitas",
     "schedule": "Agendar Visita",

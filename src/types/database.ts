@@ -332,6 +332,71 @@ export interface Database {
           updated_at?: string;
         };
       };
+      visit_registrations: {
+        Row: {
+          id: string;
+          created_at: string;
+          property_id: string;
+          first_names: string;
+          last_names: string;
+          document_type: 'cedula_ciudadania' | 'cedula_extranjeria' | 'pasaporte';
+          document_number: string;
+          phone: string;
+          email: string;
+          desired_visit_at: string;
+          sources: string[];
+          ideal_area_m2: number | null;
+          ideal_location: string | null;
+          ideal_bedrooms: number | null;
+          ideal_bathrooms: number | null;
+          wants_parking: 'yes' | 'no' | 'indifferent' | null;
+          wants_storage: 'yes' | 'no' | 'indifferent' | null;
+          ideal_description: string | null;
+          locale: 'es' | 'en';
+        };
+        Insert: {
+          id?: string;
+          created_at?: string;
+          property_id: string;
+          first_names: string;
+          last_names: string;
+          document_type: 'cedula_ciudadania' | 'cedula_extranjeria' | 'pasaporte';
+          document_number: string;
+          phone: string;
+          email: string;
+          desired_visit_at: string;
+          sources?: string[];
+          ideal_area_m2?: number | null;
+          ideal_location?: string | null;
+          ideal_bedrooms?: number | null;
+          ideal_bathrooms?: number | null;
+          wants_parking?: 'yes' | 'no' | 'indifferent' | null;
+          wants_storage?: 'yes' | 'no' | 'indifferent' | null;
+          ideal_description?: string | null;
+          locale?: 'es' | 'en';
+        };
+        Update: {
+          id?: string;
+          created_at?: string;
+          property_id?: string;
+          first_names?: string;
+          last_names?: string;
+          document_type?: 'cedula_ciudadania' | 'cedula_extranjeria' | 'pasaporte';
+          document_number?: string;
+          phone?: string;
+          email?: string;
+          desired_visit_at?: string;
+          sources?: string[];
+          ideal_area_m2?: number | null;
+          ideal_location?: string | null;
+          ideal_bedrooms?: number | null;
+          ideal_bathrooms?: number | null;
+          wants_parking?: 'yes' | 'no' | 'indifferent' | null;
+          wants_storage?: 'yes' | 'no' | 'indifferent' | null;
+          ideal_description?: string | null;
+          locale?: 'es' | 'en';
+        };
+      };
       notifications: {
         Row: {
           id: string;

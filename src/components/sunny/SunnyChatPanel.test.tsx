@@ -183,7 +183,10 @@ describe('SunnyChatPanel', () => {
       'href',
       '/properties/brisas-del-estadio',
     );
-    expect(screen.getByRole('link', { name: 'Agendar visita' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Agendar visita' })).toHaveAttribute(
+      'href',
+      '/properties/brisas-del-estadio/visita',
+    );
     expect(screen.getAllByText('Brisas del Estadio').some((node) => node.tagName === 'STRONG')).toBe(true);
   });
 

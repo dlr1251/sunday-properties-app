@@ -36,6 +36,9 @@ describe('ListingsCarousel', () => {
       'href',
       '/properties/brisas-del-estadio',
     );
-    expect(screen.getByRole('link', { name: /Agendar visita|Schedule visit/i })).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Agendar visita|Schedule visit/i })).toHaveAttribute(
+      'href',
+      '/properties/brisas-del-estadio/visita',
+    );
   });
 });

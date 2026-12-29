@@ -6,6 +6,7 @@ import {
   propertyKey,
   propertyKeyRedirectPath,
   propertyPath,
+  propertyVisitPath,
   slugify,
 } from './propertyPath';
 
@@ -41,6 +42,7 @@ describe('propertyPath', () => {
     expect(propertyKey(property)).toBe('el-escorial-701');
     expect(propertyPath(property)).toBe('/properties/el-escorial-701');
     expect(propertyEditPath(property)).toBe('/properties/el-escorial-701/edit');
+    expect(propertyVisitPath(property)).toBe('/properties/el-escorial-701/visita');
   });
 
   it('falls back to id when slug is missing', () => {
@@ -53,6 +55,9 @@ describe('propertyKeyRedirectPath', () => {
     expect(propertyKeyRedirectPath('El-Escorial-701')).toBe('/properties/el-escorial-701');
     expect(propertyKeyRedirectPath('El-Escorial-701', '/edit')).toBe(
       '/properties/el-escorial-701/edit'
+    );
+    expect(propertyKeyRedirectPath('El-Escorial-701', '/visita')).toBe(
+      '/properties/el-escorial-701/visita'
     );
     expect(propertyKeyRedirectPath('el-escorial-701')).toBeNull();
     expect(propertyKeyRedirectPath('abd51c41-1234-5678-9abc-def012345678')).toBeNull();

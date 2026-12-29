@@ -10,6 +10,7 @@ import {
   parseListingSlug,
   formatOgListingPrice,
   genericSiteMeta,
+  isVisitRegistrationPath,
 } from './listingMeta';
 
 const SAMPLE_HTML = `<!DOCTYPE html>
@@ -33,8 +34,16 @@ describe('parseListingSlug', () => {
   it('reads the rewrite query or the public path, never /api/listing-html', () => {
     expect(parseListingSlug('/api/listing-html?slugOrId=el-escorial-701')).toBe('el-escorial-701');
     expect(parseListingSlug('/properties/brisas-del-estadio')).toBe('brisas-del-estadio');
+    expect(parseListingSlug('/properties/brisas-del-estadio/visita')).toBe('brisas-del-estadio');
     expect(parseListingSlug('/api/listing-html', 'El-Escorial-701')).toBe('El-Escorial-701');
     expect(parseListingSlug('/api/listing-html')).toBe('');
+  });
+
+  it('detects the public visit-registration path', () => {
+    expect(isVisitRegistrationPath('/properties/brisas-del-estadio/visita')).toBe(true);
+    expect(isVisitRegistrationPath('https://www.sundayproperties.co/properties/brisas-del-estadio/visita')).toBe(true);
+    expect(isVisitRegistrationPath('/properties/brisas-del-estadio')).toBe(false);
+    expect(isVisitRegistrationPath('/properties/brisas-del-estadio/edit')).toBe(false);
   });
 });
 
@@ -83,6 +92,28 @@ describe('buildListingMeta', () => {
     expect(meta?.twitterCard).toBe('summary_large_image');
     expect(JSON.stringify(meta)).not.toMatch(/minimum_offer_price/i);
     expect(JSON.stringify(meta)).not.toMatch(/owner_id/i);
+  });
+
+  it('points visit-form OG tags at /visita without leaking address', () => {
+    const meta = buildListingMeta(
+      {
+        id: 'e12eac20-05d9-4235-9217-184d12e491b2',
+        slug: 'brisas-del-estadio',
+        title: 'Brisas del Estadio — Apartamento dúplex en venta',
+        listing_type: 'sale',
+        price: 390000000,
+        neighborhood: 'Estadio',
+        city: 'Medellín',
+        images: ['https://cdn.example/brisas.webp'],
+        status: 'published',
+        description: 'Dúplex en Estadio. Calle 50 No. 12-34.',
+      },
+      { visitForm: true },
+    );
+    expect(meta?.ogUrl).toBe('https://www.sundayproperties.co/properties/brisas-del-estadio/visita');
+    expect(meta?.title).toMatch(/Registrar visita/);
+    expect(meta?.ogDescription).not.toMatch(/Calle/i);
+    expect(meta?.ogDescription).not.toMatch(/12-34/);
   });
 
   it('builds sale tags with Venta and the first raster photo', () => {

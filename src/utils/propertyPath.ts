@@ -35,6 +35,10 @@ export function propertyEditPath(property: PropertyPathSource): string {
   return `${propertyPath(property)}/edit`;
 }
 
+export function propertyVisitPath(property: PropertyPathSource): string {
+  return `${propertyPath(property)}/visita`;
+}
+
 function escapeIlikeExact(value: string): string {
   return value.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_');
 }

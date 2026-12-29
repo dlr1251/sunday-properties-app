@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { useDateFnsLocale } from '../../i18n/useDateFnsLocale';
 import { formatArea, formatCurrency, getListingPriceValue } from '../../utils/format';
-import { applyPropertyKeyFilter, propertyEditPath, propertyKeyRedirectPath, propertyPath } from '../../utils/propertyPath';
+import { applyPropertyKeyFilter, propertyEditPath, propertyKeyRedirectPath, propertyPath, propertyVisitPath } from '../../utils/propertyPath';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
@@ -458,15 +458,25 @@ export const PropertyDetailView: React.FC<PropertyDetailProps> = ({ propertyId, 
                         </AlertDescription>
                       </Alert>
                     )}
-                    <Button 
-                      className="w-full min-w-0" 
-                      size="sm"
-                      onClick={() => setShowVisitModal(true)}
-                      disabled={!user || property.status !== 'published' || (profile && profile.verification_status !== 'verified')}
-                    >
-                      <Calendar className="h-4 w-4 mr-2 shrink-0" />
-                      <span className="truncate">{hasVisited ? t('properties.detail.scheduleAnotherVisit') : t('visits.schedule')}</span>
-                    </Button>
+                    {property.status === 'published' && (
+                      <Button asChild className="w-full min-w-0" size="sm" variant="accent">
+                        <Link to={propertyVisitPath(property)} data-testid="register-visit-button">
+                          <Calendar className="h-4 w-4 mr-2 shrink-0" />
+                          <span className="truncate">{t('visitRegistration.cta')}</span>
+                        </Link>
+                      </Button>
+                    )}
+                    {user && profile?.verification_status === 'verified' && property.status === 'published' && (
+                      <Button
+                        className="w-full min-w-0"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setShowVisitModal(true)}
+                      >
+                        <Calendar className="h-4 w-4 mr-2 shrink-0" />
+                        <span className="truncate">{hasVisited ? t('properties.detail.scheduleAnotherVisit') : t('visits.schedule')}</span>
+                      </Button>
+                    )}
                     {hasVisited && user && (
                       <Button 
                         variant="outline" 
@@ -505,12 +515,9 @@ export const PropertyDetailView: React.FC<PropertyDetailProps> = ({ propertyId, 
                       </div>
                     )}
                     {user && profile && profile.verification_status !== 'verified' && (
-                      <Alert>
-                        <AlertCircle className="h-4 w-4" />
-                        <AlertDescription className="text-xs">
-                          {t('properties.detail.mustVerifyToSchedule')}
-                        </AlertDescription>
-                      </Alert>
+                      <p className="text-xs text-muted-foreground">
+                        {t('visitRegistration.calendarAfterVerify')}
+                      </p>
                     )}
                     <Button 
                       variant="outline" 

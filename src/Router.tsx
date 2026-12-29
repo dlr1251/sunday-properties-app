@@ -60,6 +60,7 @@ import { ChatWindow } from './components/chat/ChatWindow';
 import { AdminDashboard } from './components/dashboards/AdminDashboard';
 import { PropertyDetailView } from './components/properties/PropertyDetailView';
 import { PropertyEditPage } from './components/properties/PropertyEditPage';
+import { PublicVisitRegistrationPage } from './components/visits/PublicVisitRegistrationPage';
 import { NegotiationPage } from './components/negotiation/NegotiationPage';
 import { NegotiationsList } from './components/negotiation/NegotiationsList';
 import { DashboardShell } from './components/layout/DashboardShell';
@@ -290,6 +291,14 @@ const AppRouter = () => {
                 <PropertiesPageRouter />
               </Layout>
             } 
+          />
+          <Route
+            path="/properties/:propertyId/visita"
+            element={
+              <Layout>
+                <PublicVisitRegistrationPage />
+              </Layout>
+            }
           />
           <Route 
             path="/properties/:propertyId/edit" 

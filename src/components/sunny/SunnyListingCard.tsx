@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { formatSunnyListingPrice } from '../../lib/sunny/format-money';
-import { formatListingArea, listingHref, listingZone, type SunnyListingHit } from '../../lib/sunny/listing-hit';
+import { formatListingArea, listingHref, listingVisitHref, listingZone, type SunnyListingHit } from '../../lib/sunny/listing-hit';
 import { SunnyListingGallery } from './SunnyListingGallery';
 
 type SunnyListingCardProps = {
@@ -63,7 +63,7 @@ export function SunnyListingCard({ listing }: SunnyListingCardProps) {
             {t('sunnyChat.viewListing')}
           </Link>
           <Link
-            to={href}
+            to={listingVisitHref(listing)}
             className="rounded-lg bg-[#f0a80d] px-2.5 py-1.5 text-xs font-semibold text-[#1a2441] hover:bg-[#d9940b]"
           >
             {t('sunnyChat.scheduleVisit')}
