@@ -39,8 +39,6 @@ const VALID_BODY = {
   documentNumber: '1234567890',
   phone: '+57 300 679 1123',
   email: 'ana@example.com',
-  desiredDate: '2027-06-15',
-  desiredTime: '15:30',
   sources: ['finca_raiz'],
   propertyId: PROPERTY_ID,
 };
@@ -100,6 +98,7 @@ describe('POST /api/visit-registrations', () => {
     expect(sendVisitRegistrationEmail).toHaveBeenCalledOnce();
     const [row, listing] = sendVisitRegistrationEmail.mock.calls[0];
     expect(row.email).toBe('ana@example.com');
+    expect(row.desired_visit_at).toBeNull();
     expect(listing.slug).toBe('brisas-del-estadio');
   });
 

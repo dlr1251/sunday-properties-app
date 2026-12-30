@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-import { bogotaDateTimeToIso, isFutureBogotaDateTime } from './bogota';
 import {
   VISIT_DOCUMENT_TYPES,
   VISIT_SOURCE_OPTIONS,
@@ -83,14 +82,6 @@ export const visitRegistrationFormSchema = z
       .min(1, 'El correo electrónico es obligatorio')
       .email('El correo electrónico no es válido')
       .max(180, 'Máximo 180 caracteres'),
-    desiredDate: requiredText('La fecha de la visita es obligatoria', 10).regex(
-      /^\d{4}-\d{2}-\d{2}$/,
-      'La fecha de la visita no es válida',
-    ),
-    desiredTime: requiredText('La hora de la visita es obligatoria', 5).regex(
-      /^\d{2}:\d{2}$/,
-      'La hora de la visita no es válida',
-    ),
     sources: z.array(z.enum(VISIT_SOURCE_OPTIONS)).max(5).default([]),
     idealAreaM2: optionalArea,
     idealLocation: optionalText(180),
@@ -101,15 +92,6 @@ export const visitRegistrationFormSchema = z
     idealDescription: optionalText(2000),
     website: z.string().optional(),
     turnstileToken: z.string().max(2048).optional(),
-  })
-  .superRefine((value, ctx) => {
-    if (!isFutureBogotaDateTime(value.desiredDate, value.desiredTime)) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['desiredDate'],
-        message: 'La fecha y hora deben ser futuras en hora de Colombia',
-      });
-    }
   });
 
 export type VisitRegistrationFormInput = z.input<typeof visitRegistrationFormSchema>;
@@ -129,7 +111,7 @@ export type VisitRegistrationRow = {
   document_number: string;
   phone: string;
   email: string;
-  desired_visit_at: string;
+  desired_visit_at: string | null;
   sources: VisitRegistrationFormValues['sources'];
   ideal_area_m2: number | null;
   ideal_location: string | null;
@@ -144,9 +126,7 @@ export type VisitRegistrationRow = {
 export function visitRegistrationRowFromValues(
   values: VisitRegistrationFormValues,
   propertyId: string,
-): VisitRegistrationRow | null {
-  const desiredVisitAt = bogotaDateTimeToIso(values.desiredDate, values.desiredTime);
-  if (!desiredVisitAt) return null;
+): VisitRegistrationRow {
   return {
     property_id: propertyId,
     first_names: values.firstNames,
@@ -155,7 +135,7 @@ export function visitRegistrationRowFromValues(
     document_number: values.documentNumber,
     phone: values.phone,
     email: values.email,
-    desired_visit_at: desiredVisitAt,
+    desired_visit_at: null,
     sources: values.sources,
     ideal_area_m2: values.idealAreaM2 ?? null,
     ideal_location: values.idealLocation ?? null,

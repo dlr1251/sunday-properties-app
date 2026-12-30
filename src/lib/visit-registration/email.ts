@@ -59,7 +59,9 @@ export function visitRegistrationEmailHtml(
     rowLine('Número de documento', row.document_number),
     rowLine('Teléfono', row.phone),
     rowLine('Correo', row.email),
-    rowLine('Fecha y hora deseada (Colombia)', formatBogotaDateTime(row.desired_visit_at)),
+    row.desired_visit_at
+      ? rowLine('Fecha y hora deseada (Colombia)', formatBogotaDateTime(row.desired_visit_at))
+      : '',
     rowLine('¿Dónde vio la propiedad?', sources || '—'),
     rowLine('Área ideal (m²)', row.ideal_area_m2),
     rowLine('Ubicación ideal', row.ideal_location),
@@ -92,7 +94,9 @@ export function visitRegistrationEmailHtml(
     `Número de documento: ${row.document_number}`,
     `Teléfono: ${row.phone}`,
     `Correo: ${row.email}`,
-    `Fecha y hora deseada (Colombia): ${formatBogotaDateTime(row.desired_visit_at)}`,
+    ...(row.desired_visit_at
+      ? [`Fecha y hora deseada (Colombia): ${formatBogotaDateTime(row.desired_visit_at)}`]
+      : []),
     `¿Dónde vio la propiedad?: ${sources || '—'}`,
     `Área ideal (m²): ${row.ideal_area_m2 ?? '—'}`,
     `Ubicación ideal: ${row.ideal_location ?? '—'}`,

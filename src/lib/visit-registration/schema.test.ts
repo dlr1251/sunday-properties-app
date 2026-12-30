@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { bogotaDateTimeToIso, bogotaNowParts } from './bogota';
+import { bogotaNowParts } from './bogota';
 import {
   visitRegistrationFormSchema,
   visitRegistrationRequestSchema,
   visitRegistrationRowFromValues,
 } from './schema';
-
-const FUTURE = { desiredDate: '2027-06-15', desiredTime: '15:30' };
 
 const VALID = {
   firstNames: 'Ana María',
@@ -16,7 +14,6 @@ const VALID = {
   documentNumber: '1234567890',
   phone: '+57 300 679 1123',
   email: 'ana@example.com',
-  ...FUTURE,
   sources: ['finca_raiz', 'google'] as Array<'finca_raiz' | 'google'>,
   idealAreaM2: '80',
   idealLocation: 'Laureles',
@@ -28,7 +25,7 @@ const VALID = {
 };
 
 describe('visitRegistrationFormSchema', () => {
-  it('accepts a complete Colombian lead', () => {
+  it('accepts a complete Colombian lead without a visit slot', () => {
     const parsed = visitRegistrationFormSchema.safeParse(VALID);
     expect(parsed.success).toBe(true);
     if (!parsed.success) return;
@@ -36,21 +33,22 @@ describe('visitRegistrationFormSchema', () => {
     expect(parsed.data.sources).toEqual(['finca_raiz', 'google']);
     expect(parsed.data.idealAreaM2).toBe(80);
     expect(parsed.data.wantsParking).toBe('yes');
+    expect(parsed.data).not.toHaveProperty('desiredDate');
+    expect(parsed.data).not.toHaveProperty('desiredTime');
   });
 
-  it('requires names, document, phone, email, and a future Bogota slot', () => {
+  it('requires names, document, phone, and email', () => {
     const parsed = visitRegistrationFormSchema.safeParse({
       ...VALID,
       firstNames: ' ',
       email: 'no-es-correo',
-      desiredDate: '2020-01-01',
     });
     expect(parsed.success).toBe(false);
     if (parsed.success) return;
     const paths = parsed.error.issues.map((issue) => issue.path[0]);
     expect(paths).toContain('firstNames');
     expect(paths).toContain('email');
-    expect(paths).toContain('desiredDate');
+    expect(paths).not.toContain('desiredDate');
   });
 
   it('treats empty optional fields as absent', () => {
@@ -67,18 +65,30 @@ describe('visitRegistrationFormSchema', () => {
     expect(parsed.data.idealLocation).toBeUndefined();
     expect(parsed.data.wantsParking).toBeUndefined();
   });
+
+  it('strips a leftover desiredDate from the payload', () => {
+    const parsed = visitRegistrationFormSchema.safeParse({
+      ...VALID,
+      desiredDate: '2027-06-15',
+      desiredTime: '15:30',
+    });
+    expect(parsed.success).toBe(true);
+    if (!parsed.success) return;
+    expect(parsed.data).not.toHaveProperty('desiredDate');
+    expect(parsed.data).not.toHaveProperty('desiredTime');
+  });
 });
 
 describe('visitRegistrationRowFromValues', () => {
-  it('stores the slot as timestamptz from America/Bogota', () => {
+  it('stores desired_visit_at as null', () => {
     const parsed = visitRegistrationFormSchema.parse(VALID);
     const row = visitRegistrationRowFromValues(
       parsed,
       'e12eac20-05d9-4235-9217-184d12e491b2',
     );
-    expect(row?.desired_visit_at).toBe(bogotaDateTimeToIso('2027-06-15', '15:30'));
-    expect(row?.desired_visit_at).toBe('2027-06-15T20:30:00.000Z');
-    expect(row?.email).toBe('ana@example.com');
+    expect(row.desired_visit_at).toBeNull();
+    expect(row.email).toBe('ana@example.com');
+    expect(row.ideal_area_m2).toBe(80);
   });
 });
 
