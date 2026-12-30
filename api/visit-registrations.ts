@@ -68,13 +68,6 @@ export async function POST(
   }
 
   const row = visitRegistrationRowFromValues(values, listing.id);
-  if (!row) {
-    return jsonResponse(400, {
-      ok: false,
-      error: 'invalid_body',
-      fields: { desiredDate: 'La fecha y hora de la visita no son válidas' },
-    });
-  }
 
   try {
     const inserted = await insertVisitRegistrationRow(row, env);

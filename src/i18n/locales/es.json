@@ -1512,6 +1512,7 @@
     "submit": "Enviar registro de visita",
     "submitting": "Enviando…",
     "submitError": "No pudimos enviar el registro. Revisa tus datos e inténtalo de nuevo.",
+    "optionalSection": "Cuéntanos qué buscas (opcional)",
     "calendarAfterVerify": "Si ya tienes cuenta verificada, también puedes agendar en el calendario de Sunday.",
     "galleryOpen": "Ver galería",
     "noPhotos": "Sin fotos publicadas",

@@ -1,13 +1,12 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { ChevronDown, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { SUNNY_TURNSTILE_SITE_KEY } from '@/lib/sunny/widget-flag';
-import { bogotaNowParts } from '@/lib/visit-registration/bogota';
 import {
   VISIT_DOCUMENT_TYPES,
   VISIT_SOURCE_OPTIONS,
@@ -26,8 +25,6 @@ const EMPTY: VisitRegistrationFormInput = {
   documentNumber: '',
   phone: '',
   email: '',
-  desiredDate: '',
-  desiredTime: '',
   sources: [],
   idealAreaM2: '',
   idealLocation: '',
@@ -81,7 +78,6 @@ export function PublicVisitRegistrationForm({
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const widgetRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
-  const minDate = useMemo(() => bogotaNowParts().date, []);
 
   useEffect(() => {
     if (!SUNNY_TURNSTILE_SITE_KEY || !widgetRef.current) return;
@@ -301,149 +297,127 @@ export function PublicVisitRegistrationForm({
         </div>
       </div>
 
-      <div>
-        <p className="text-sm font-medium">{t('visitRegistration.fields.desiredAt')} *</p>
-        <p className="mb-2 text-xs text-muted-foreground">{t('visitRegistration.fields.colombiaTime')}</p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <Label htmlFor="visit-date">{t('visitRegistration.fields.date')}</Label>
-            <Input
-              id="visit-date"
-              type="date"
-              min={minDate}
-              value={values.desiredDate}
-              onChange={(event) => setField('desiredDate', event.target.value)}
-              className="mt-1"
-            />
-            <FieldError message={errors.desiredDate} />
+      <details className="group rounded-lg border border-border bg-muted/30" data-testid="visit-optional-section">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-foreground marker:content-none [&::-webkit-details-marker]:hidden">
+          <span>{t('visitRegistration.optionalSection')}</span>
+          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="space-y-5 border-t border-border px-4 py-4">
+          <fieldset>
+            <legend className="text-sm font-medium">{t('visitRegistration.fields.sources')}</legend>
+            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {VISIT_SOURCE_OPTIONS.map((source) => (
+                <Checkbox
+                  key={source}
+                  id={`visit-source-${source}`}
+                  checked={(values.sources ?? []).includes(source)}
+                  onCheckedChange={() => toggleSource(source)}
+                >
+                  {t(`visitRegistration.sources.${source}`)}
+                </Checkbox>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="visit-ideal-area">{t('visitRegistration.fields.idealArea')}</Label>
+              <Input
+                id="visit-ideal-area"
+                inputMode="decimal"
+                value={values.idealAreaM2 as string}
+                onChange={(event) => setField('idealAreaM2', event.target.value)}
+                className="mt-1"
+              />
+              <FieldError message={errors.idealAreaM2} />
+            </div>
+            <div>
+              <Label htmlFor="visit-ideal-location">{t('visitRegistration.fields.idealLocation')}</Label>
+              <Input
+                id="visit-ideal-location"
+                value={values.idealLocation as string}
+                onChange={(event) => setField('idealLocation', event.target.value)}
+                className="mt-1"
+              />
+            </div>
           </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="visit-ideal-bedrooms">{t('visitRegistration.fields.idealBedrooms')}</Label>
+              <Input
+                id="visit-ideal-bedrooms"
+                inputMode="numeric"
+                value={values.idealBedrooms as string}
+                onChange={(event) => setField('idealBedrooms', event.target.value)}
+                className="mt-1"
+              />
+              <FieldError message={errors.idealBedrooms} />
+            </div>
+            <div>
+              <Label htmlFor="visit-ideal-bathrooms">{t('visitRegistration.fields.idealBathrooms')}</Label>
+              <Input
+                id="visit-ideal-bathrooms"
+                inputMode="decimal"
+                value={values.idealBathrooms as string}
+                onChange={(event) => setField('idealBathrooms', event.target.value)}
+                className="mt-1"
+              />
+              <FieldError message={errors.idealBathrooms} />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="visit-parking">{t('visitRegistration.fields.wantsParking')}</Label>
+              <select
+                id="visit-parking"
+                className={`${selectClass} mt-1`}
+                value={(values.wantsParking as string) || ''}
+                onChange={(event) =>
+                  setField('wantsParking', event.target.value as VisitRegistrationFormInput['wantsParking'])
+                }
+              >
+                <option value="">{t('visitRegistration.fields.optionalPlaceholder')}</option>
+                {VISIT_TRI_STATE.map((value) => (
+                  <option key={value} value={value}>
+                    {t(`visitRegistration.tri.${value}`)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <Label htmlFor="visit-storage">{t('visitRegistration.fields.wantsStorage')}</Label>
+              <select
+                id="visit-storage"
+                className={`${selectClass} mt-1`}
+                value={(values.wantsStorage as string) || ''}
+                onChange={(event) =>
+                  setField('wantsStorage', event.target.value as VisitRegistrationFormInput['wantsStorage'])
+                }
+              >
+                <option value="">{t('visitRegistration.fields.optionalPlaceholder')}</option>
+                {VISIT_TRI_STATE.map((value) => (
+                  <option key={value} value={value}>
+                    {t(`visitRegistration.tri.${value}`)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
           <div>
-            <Label htmlFor="visit-time">{t('visitRegistration.fields.time')}</Label>
-            <Input
-              id="visit-time"
-              type="time"
-              value={values.desiredTime}
-              onChange={(event) => setField('desiredTime', event.target.value)}
-              className="mt-1"
+            <Label htmlFor="visit-ideal-description">{t('visitRegistration.fields.idealDescription')}</Label>
+            <Textarea
+              id="visit-ideal-description"
+              value={values.idealDescription as string}
+              onChange={(event) => setField('idealDescription', event.target.value)}
+              className="mt-1 min-h-28"
             />
-            <FieldError message={errors.desiredTime} />
+            <FieldError message={errors.idealDescription} />
           </div>
         </div>
-      </div>
-
-      <fieldset>
-        <legend className="text-sm font-medium">{t('visitRegistration.fields.sources')}</legend>
-        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {VISIT_SOURCE_OPTIONS.map((source) => (
-            <Checkbox
-              key={source}
-              id={`visit-source-${source}`}
-              checked={(values.sources ?? []).includes(source)}
-              onCheckedChange={() => toggleSource(source)}
-            >
-              {t(`visitRegistration.sources.${source}`)}
-            </Checkbox>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <Label htmlFor="visit-ideal-area">{t('visitRegistration.fields.idealArea')}</Label>
-          <Input
-            id="visit-ideal-area"
-            inputMode="decimal"
-            value={values.idealAreaM2 as string}
-            onChange={(event) => setField('idealAreaM2', event.target.value)}
-            className="mt-1"
-          />
-          <FieldError message={errors.idealAreaM2} />
-        </div>
-        <div>
-          <Label htmlFor="visit-ideal-location">{t('visitRegistration.fields.idealLocation')}</Label>
-          <Input
-            id="visit-ideal-location"
-            value={values.idealLocation as string}
-            onChange={(event) => setField('idealLocation', event.target.value)}
-            className="mt-1"
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <Label htmlFor="visit-ideal-bedrooms">{t('visitRegistration.fields.idealBedrooms')}</Label>
-          <Input
-            id="visit-ideal-bedrooms"
-            inputMode="numeric"
-            value={values.idealBedrooms as string}
-            onChange={(event) => setField('idealBedrooms', event.target.value)}
-            className="mt-1"
-          />
-          <FieldError message={errors.idealBedrooms} />
-        </div>
-        <div>
-          <Label htmlFor="visit-ideal-bathrooms">{t('visitRegistration.fields.idealBathrooms')}</Label>
-          <Input
-            id="visit-ideal-bathrooms"
-            inputMode="decimal"
-            value={values.idealBathrooms as string}
-            onChange={(event) => setField('idealBathrooms', event.target.value)}
-            className="mt-1"
-          />
-          <FieldError message={errors.idealBathrooms} />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <Label htmlFor="visit-parking">{t('visitRegistration.fields.wantsParking')}</Label>
-          <select
-            id="visit-parking"
-            className={`${selectClass} mt-1`}
-            value={(values.wantsParking as string) || ''}
-            onChange={(event) =>
-              setField('wantsParking', event.target.value as VisitRegistrationFormInput['wantsParking'])
-            }
-          >
-            <option value="">{t('visitRegistration.fields.optionalPlaceholder')}</option>
-            {VISIT_TRI_STATE.map((value) => (
-              <option key={value} value={value}>
-                {t(`visitRegistration.tri.${value}`)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <Label htmlFor="visit-storage">{t('visitRegistration.fields.wantsStorage')}</Label>
-          <select
-            id="visit-storage"
-            className={`${selectClass} mt-1`}
-            value={(values.wantsStorage as string) || ''}
-            onChange={(event) =>
-              setField('wantsStorage', event.target.value as VisitRegistrationFormInput['wantsStorage'])
-            }
-          >
-            <option value="">{t('visitRegistration.fields.optionalPlaceholder')}</option>
-            {VISIT_TRI_STATE.map((value) => (
-              <option key={value} value={value}>
-                {t(`visitRegistration.tri.${value}`)}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <Label htmlFor="visit-ideal-description">{t('visitRegistration.fields.idealDescription')}</Label>
-        <Textarea
-          id="visit-ideal-description"
-          value={values.idealDescription as string}
-          onChange={(event) => setField('idealDescription', event.target.value)}
-          className="mt-1 min-h-28"
-        />
-        <FieldError message={errors.idealDescription} />
-      </div>
+      </details>
 
       {SUNNY_TURNSTILE_SITE_KEY ? <div ref={widgetRef} /> : null}
       <FieldError message={errors.turnstileToken} />

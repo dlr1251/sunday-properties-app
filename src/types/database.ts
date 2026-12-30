@@ -343,7 +343,7 @@ export interface Database {
           document_number: string;
           phone: string;
           email: string;
-          desired_visit_at: string;
+          desired_visit_at: string | null;
           sources: string[];
           ideal_area_m2: number | null;
           ideal_location: string | null;
@@ -364,7 +364,7 @@ export interface Database {
           document_number: string;
           phone: string;
           email: string;
-          desired_visit_at: string;
+          desired_visit_at?: string | null;
           sources?: string[];
           ideal_area_m2?: number | null;
           ideal_location?: string | null;
@@ -385,7 +385,7 @@ export interface Database {
           document_number?: string;
           phone?: string;
           email?: string;
-          desired_visit_at?: string;
+          desired_visit_at?: string | null;
           sources?: string[];
           ideal_area_m2?: number | null;
           ideal_location?: string | null;

@@ -11,7 +11,7 @@ const ROW: VisitRegistrationRow = {
   document_number: '1234567890',
   phone: '3006791123',
   email: 'ana@example.com',
-  desired_visit_at: '2027-06-15T20:30:00.000Z',
+  desired_visit_at: null,
   sources: ['finca_raiz'],
   ideal_area_m2: 80,
   ideal_location: 'Laureles',
@@ -23,21 +23,35 @@ const ROW: VisitRegistrationRow = {
   locale: 'es',
 };
 
+const LISTING = {
+  id: ROW.property_id,
+  slug: 'brisas-del-estadio',
+  title: 'Brisas del Estadio — Apartamento dúplex en venta',
+  status: 'published',
+};
+
 describe('visitRegistrationEmailHtml', () => {
-  it('includes every field, the property name, and the listing link', () => {
-    const { subject, html, text } = visitRegistrationEmailHtml(ROW, {
-      id: ROW.property_id,
-      slug: 'brisas-del-estadio',
-      title: 'Brisas del Estadio — Apartamento dúplex en venta',
-      status: 'published',
-    });
+  it('includes identity fields, the property name, and the listing link without a visit date', () => {
+    const { subject, html, text } = visitRegistrationEmailHtml(ROW, LISTING);
     expect(subject).toContain('Brisas del Estadio');
     expect(html).toContain('https://www.sundayproperties.co/properties/brisas-del-estadio');
     expect(html).toContain('Ana María');
     expect(html).toContain('Cédula de ciudadanía');
     expect(html).toContain('Finca Raíz');
     expect(text).toContain('Laureles');
+    expect(html).not.toMatch(/Fecha y hora deseada/);
+    expect(text).not.toMatch(/Fecha y hora deseada/);
     expect(html).not.toMatch(/owner/i);
     expect(html).not.toMatch(/Calle /);
+  });
+
+  it('shows the visit slot only when one is stored', () => {
+    const { html, text } = visitRegistrationEmailHtml(
+      { ...ROW, desired_visit_at: '2027-06-15T20:30:00.000Z' },
+      LISTING,
+    );
+    expect(html).toMatch(/Fecha y hora deseada/);
+    expect(text).toMatch(/Fecha y hora deseada/);
+    expect(html).toContain('2027');
   });
 });

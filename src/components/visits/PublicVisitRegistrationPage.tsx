@@ -99,15 +99,15 @@ export function PublicVisitRegistrationPage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:py-10">
+        <Card className="p-4 sm:p-6">
+          <p className="mb-6 text-base leading-relaxed text-muted-foreground">
+            {t('visitRegistration.intro')}
+          </p>
+          <PublicVisitRegistrationForm propertyId={property.id} propertyTitle={property.title} />
+        </Card>
+        <div className="mt-8">
           <VisitPropertySummary property={property} />
-          <Card className="p-4 sm:p-6 lg:sticky lg:top-24">
-            <p className="mb-6 text-base leading-relaxed text-muted-foreground">
-              {t('visitRegistration.intro')}
-            </p>
-            <PublicVisitRegistrationForm propertyId={property.id} propertyTitle={property.title} />
-          </Card>
         </div>
       </div>
     </div>
