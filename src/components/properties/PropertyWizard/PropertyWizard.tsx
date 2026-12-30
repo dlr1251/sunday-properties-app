@@ -82,7 +82,7 @@ export const PropertyWizard: React.FC<PropertyWizardProps> = ({
     parking: 0,
     accepts_crypto: false,
     financing: false,
-    visit_price: 49000,
+    visit_price: 0,
     address: '',
     neighborhood: '',
     city: '',

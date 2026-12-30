@@ -71,7 +71,7 @@ export function PropertyDetailView({ propertyId, onUpdate }: PropertyDetailViewP
         pets_policy: data.pets_policy || '',
         minimum_offer_price: data.minimum_offer_price || null,
         monthly_costs: data.monthly_costs || null,
-        visit_price: data.visit_price || 49000,
+        visit_price: data.visit_price ?? 0,
         area: data.area || 0,
         bedrooms: data.bedrooms || 0,
         bathrooms: data.bathrooms || 0,
@@ -164,7 +164,7 @@ export function PropertyDetailView({ propertyId, onUpdate }: PropertyDetailViewP
         price: data.price || 0,
         minimum_offer_price: data.minimum_offer_price || null,
         monthly_costs: data.monthly_costs || null,
-        visit_price: data.visit_price || 49000,
+        visit_price: data.visit_price ?? 0,
         area: data.area || 0,
         bedrooms: data.bedrooms || 0,
         bathrooms: data.bathrooms || 0,
@@ -608,10 +608,13 @@ export function PropertyDetailView({ propertyId, onUpdate }: PropertyDetailViewP
                     <Input
                       type="number"
                       value={formData.visit_price}
-                      onChange={(e) => setFormData({ ...formData, visit_price: parseInt(e.target.value) || 49000 })}
+                      onChange={(e) => {
+                        const n = parseInt(e.target.value, 10);
+                        setFormData({ ...formData, visit_price: Number.isFinite(n) ? n : 0 });
+                      }}
                     />
                   ) : (
-                    <p className="text-sm font-medium">{formatCurrency(property.visit_price || 49000)}</p>
+                    <p className="text-sm font-medium">{formatCurrency(property.visit_price ?? 0)}</p>
                   )}
                 </div>
 
